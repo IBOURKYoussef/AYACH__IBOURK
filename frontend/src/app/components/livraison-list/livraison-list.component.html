@@ -1,0 +1,51 @@
+<div class="pharmacy-page">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1 class="hero-title">Livraisons</h1>
+        <p class="hero-subtitle">Suivez vos livraisons en temps réel</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Livraisons Section -->
+  <section class="content-section">
+    <div class="section-header">
+      <h2 class="section-title-dark">Suivi des Livraisons</h2>
+    </div>
+
+    <div *ngIf="loading" class="loading-state">
+      <div class="spinner-ring"></div>
+      <p>Chargement des livraisons...</p>
+    </div>
+
+    <div *ngIf="!loading && livraisons.length === 0" class="empty-state">
+      <p>Aucune livraison trouvée</p>
+    </div>
+
+    <div *ngIf="!loading && livraisons.length > 0" class="livraisons-list">
+      <div *ngFor="let l of livraisons" class="livraison-card">
+        <div class="card-header">
+          <div class="livraison-number">
+            <strong>Livraison #{{ l.id }}</strong>
+          </div>
+          <span class="status-badge" [class]="'status-' + l.status?.toLowerCase()">
+            {{ l.status }}
+          </span>
+        </div>
+        
+        <div class="card-body">
+          <div class="info-row">
+            <span class="label">Adresse:</span>
+            <span class="value">{{ l.adresse }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Commande:</span>
+            <span class="value">#{{ l.commandeId }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

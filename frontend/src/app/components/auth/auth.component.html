@@ -1,0 +1,154 @@
+<div class="auth-page">
+  <div class="auth-container">
+    <!-- Logo Section -->
+    <div class="auth-logo">
+      <svg width="60" height="60" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="48" fill="#1a2a25" stroke="#2d4a3f" stroke-width="2"/>
+        <rect x="40" y="18" width="20" height="64" rx="3" fill="#E5B433"/>
+        <rect x="18" y="40" width="64" height="20" rx="3" fill="#E5B433"/>
+        <path d="M58 52c0-2.5 2-4.5 4.5-4.5s4.5 2 4.5 4.5v12c0 6-5 11-11 11h-6c-4 0-7.5-2.5-9-6l-4-10c-1-2.5 0.5-5 3-5.5 2.5-0.5 5 1 5.5 3.5l2 5V42c0-2.5 2-4.5 4.5-4.5s4.5 2 4.5 4.5v10z" fill="#ffffff" opacity="0.9"/>
+      </svg>
+      <h1>Pharmacy</h1>
+    </div>
+
+    <!-- Auth Card -->
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button 
+          class="tab-btn" 
+          [class.active]="isLoginMode"
+          (click)="isLoginMode = true">
+          Connexion
+        </button>
+        <button 
+          class="tab-btn" 
+          [class.active]="!isLoginMode"
+          (click)="isLoginMode = false">
+          Créer un compte
+        </button>
+      </div>
+
+      <form (ngSubmit)="onSubmit()" class="auth-form">
+        <!-- Registration fields -->
+        <div class="form-row" *ngIf="!isLoginMode">
+          <div class="form-group">
+            <label for="prenom">Prénom *</label>
+            <input 
+              type="text" 
+              id="prenom" 
+              [(ngModel)]="prenom" 
+              name="prenom"
+              placeholder="Votre prénom">
+          </div>
+          <div class="form-group">
+            <label for="nom">Nom *</label>
+            <input 
+              type="text" 
+              id="nom" 
+              [(ngModel)]="nom" 
+              name="nom"
+              placeholder="Votre nom">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input 
+            type="email" 
+            id="email" 
+            [(ngModel)]="email" 
+            name="email"
+            placeholder="votre@email.com"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Mot de passe *</label>
+          <input 
+            type="password" 
+            id="password" 
+            [(ngModel)]="password" 
+            name="password"
+            placeholder="••••••••"
+            required>
+        </div>
+
+        <div class="form-group" *ngIf="!isLoginMode">
+          <label for="confirmPassword">Confirmer le mot de passe *</label>
+          <input 
+            type="password" 
+            id="confirmPassword" 
+            [(ngModel)]="confirmPassword" 
+            name="confirmPassword"
+            placeholder="••••••••">
+        </div>
+
+        <div class="form-group" *ngIf="!isLoginMode">
+          <label for="telephone">Téléphone (optionnel)</label>
+          <input 
+            type="tel" 
+            id="telephone" 
+            [(ngModel)]="telephone" 
+            name="telephone"
+            placeholder="+212 6XX XXX XXX">
+        </div>
+
+        <!-- Remember me / Forgot password -->
+        <div class="form-options" *ngIf="isLoginMode">
+          <label class="checkbox-label">
+            <input type="checkbox">
+            <span>Se souvenir de moi</span>
+          </label>
+          <a href="#" class="forgot-link">Mot de passe oublié?</a>
+        </div>
+
+        <!-- Error/Success Messages -->
+        <div class="message error" *ngIf="errorMessage">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="15" y1="9" x2="9" y2="15"></line>
+            <line x1="9" y1="9" x2="15" y2="15"></line>
+          </svg>
+          {{ errorMessage }}
+        </div>
+
+        <div class="message success" *ngIf="successMessage">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          {{ successMessage }}
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="submit-btn" [disabled]="loading">
+          <span *ngIf="loading" class="spinner"></span>
+          <span *ngIf="!loading">
+            {{ isLoginMode ? 'Se connecter' : 'Créer mon compte' }}
+          </span>
+        </button>
+      </form>
+
+      <!-- Switch mode link -->
+      <div class="auth-switch">
+        <span *ngIf="isLoginMode">
+          Pas encore de compte? 
+          <a (click)="toggleMode()">Créer un compte</a>
+        </span>
+        <span *ngIf="!isLoginMode">
+          Déjà un compte? 
+          <a (click)="toggleMode()">Se connecter</a>
+        </span>
+      </div>
+    </div>
+
+    <!-- Back to home -->
+    <a routerLink="/" class="back-link">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      Retour à l'accueil
+    </a>
+  </div>
+</div>

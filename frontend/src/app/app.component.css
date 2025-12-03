@@ -1,0 +1,7 @@
+.main-content {
+  padding-top: 65px; /* Height of navbar */
+}
+
+.main-content.no-navbar {
+  padding-top: 0;
+}
