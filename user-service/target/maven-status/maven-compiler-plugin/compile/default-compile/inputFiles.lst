@@ -1,11 +1,18 @@
-/Volumes/DATA/EMSI/Semestre_9/Architecture des composants d’entreprises/online-pharmacy/user-service/src/main/java/com/pharmacy/user/config/SecurityConfig.java
-/Volumes/DATA/EMSI/Semestre_9/Architecture des composants d’entreprises/online-pharmacy/user-service/src/main/java/com/pharmacy/user/dto/AuthResponse.java
-/Volumes/DATA/EMSI/Semestre_9/Architecture des composants d’entreprises/online-pharmacy/user-service/src/main/java/com/pharmacy/user/dto/LoginRequest.java
-/Volumes/DATA/EMSI/Semestre_9/Architecture des composants d’entreprises/online-pharmacy/user-service/src/main/java/com/pharmacy/user/service/AuthService.java
-/Volumes/DATA/EMSI/Semestre_9/Architecture des composants d’entreprises/online-pharmacy/user-service/src/main/java/com/pharmacy/user/UserServiceApplication.java
-/Volumes/DATA/EMSI/Semestre_9/Architecture des composants d’entreprises/online-pharmacy/user-service/src/main/java/com/pharmacy/user/security/JwtService.java
-/Volumes/DATA/EMSI/Semestre_9/Architecture des composants d’entreprises/online-pharmacy/user-service/src/main/java/com/pharmacy/user/entity/User.java
-/Volumes/DATA/EMSI/Semestre_9/Architecture des composants d’entreprises/online-pharmacy/user-service/src/main/java/com/pharmacy/user/entity/Role.java
-/Volumes/DATA/EMSI/Semestre_9/Architecture des composants d’entreprises/online-pharmacy/user-service/src/main/java/com/pharmacy/user/dto/RegisterRequest.java
-/Volumes/DATA/EMSI/Semestre_9/Architecture des composants d’entreprises/online-pharmacy/user-service/src/main/java/com/pharmacy/user/repository/UserRepository.java
-/Volumes/DATA/EMSI/Semestre_9/Architecture des composants d’entreprises/online-pharmacy/user-service/src/main/java/com/pharmacy/user/controller/AuthController.java
+D:\Downoalds\online-pharmacy\user-service\src\main\java\com\pharmacy\user\controller\AuthController.java
+D:\Downoalds\online-pharmacy\user-service\src\main\java\com\pharmacy\user\repository\LivreurRepository.java
+D:\Downoalds\online-pharmacy\user-service\src\main\java\com\pharmacy\user\config\DataInitializer.java
+D:\Downoalds\online-pharmacy\user-service\src\main\java\com\pharmacy\user\dto\LivreurRegisterRequest.java
+D:\Downoalds\online-pharmacy\user-service\src\main\java\com\pharmacy\user\repository\UserRepository.java
+D:\Downoalds\online-pharmacy\user-service\src\main\java\com\pharmacy\user\UserServiceApplication.java
+D:\Downoalds\online-pharmacy\user-service\src\main\java\com\pharmacy\user\dto\LoginRequest.java
+D:\Downoalds\online-pharmacy\user-service\src\main\java\com\pharmacy\user\entity\Role.java
+D:\Downoalds\online-pharmacy\user-service\src\main\java\com\pharmacy\user\dto\AuthResponse.java
+D:\Downoalds\online-pharmacy\user-service\src\main\java\com\pharmacy\user\security\JwtAuthenticationFilter.java
+D:\Downoalds\online-pharmacy\user-service\src\main\java\com\pharmacy\user\controller\LivreurController.java
+D:\Downoalds\online-pharmacy\user-service\src\main\java\com\pharmacy\user\entity\User.java
+D:\Downoalds\online-pharmacy\user-service\src\main\java\com\pharmacy\user\security\JwtService.java
+D:\Downoalds\online-pharmacy\user-service\src\main\java\com\pharmacy\user\config\SecurityConfig.java
+D:\Downoalds\online-pharmacy\user-service\src\main\java\com\pharmacy\user\service\LivreurService.java
+D:\Downoalds\online-pharmacy\user-service\src\main\java\com\pharmacy\user\dto\RegisterRequest.java
+D:\Downoalds\online-pharmacy\user-service\src\main\java\com\pharmacy\user\entity\Livreur.java
+D:\Downoalds\online-pharmacy\user-service\src\main\java\com\pharmacy\user\service\AuthService.java

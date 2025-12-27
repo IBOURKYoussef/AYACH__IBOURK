@@ -9,6 +9,7 @@ import { AuthService, LoginRequest, RegisterRequest } from '../../services/auth.
 })
 export class AuthComponent {
   isLoginMode = true;
+  isLivreur = false; // nouveau : s'inscrire comme livreur
   
   // Form fields
   email = '';
@@ -51,7 +52,12 @@ export class AuthComponent {
         this.errorMessage = 'Veuillez remplir votre nom et prénom';
         return;
       }
-      this.register();
+      // Si l'utilisateur souhaite s'enregistrer en tant que livreur
+      if (this.isLivreur) {
+        this.registerLivreur();
+      } else {
+        this.register();
+      }
     } else {
       this.login();
     }
@@ -108,6 +114,35 @@ export class AuthComponent {
       error: (err) => {
         this.loading = false;
         this.errorMessage = err.error?.message || 'Erreur lors de l\'inscription';
+      }
+    });
+  }
+
+  private registerLivreur() {
+    this.loading = true;
+    const request: RegisterRequest = {
+      prenom: this.prenom,
+      nom: this.nom,
+      email: this.email,
+      password: this.password,
+      telephone: this.telephone || undefined
+    };
+
+    this.authService.registerLivreur(request).subscribe({
+      next: (response) => {
+        this.loading = false;
+        if (response.token) {
+          this.successMessage = 'Compte livreur créé! Redirection...';
+          setTimeout(() => {
+            this.router.navigate(['/livreur']);
+          }, 1200);
+        } else {
+          this.errorMessage = response.message || 'Erreur lors de l\'inscription livreur';
+        }
+      },
+      error: (err) => {
+        this.loading = false;
+        this.errorMessage = err.error?.message || 'Erreur lors de l\'inscription livreur';
       }
     });
   }

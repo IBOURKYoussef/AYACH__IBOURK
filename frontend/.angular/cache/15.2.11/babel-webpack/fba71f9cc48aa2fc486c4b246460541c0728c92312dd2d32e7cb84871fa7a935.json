@@ -1,0 +1,1 @@
+{"ast":null,"code":"export const environment = {\n  production: false,\n  // frontend will call backend via the proxy; keep this as '/api' so dev server proxies to gateway\n  apiBase: \"http://localhost:8080/api\"\n};","map":null,"metadata":{},"sourceType":"module","externalDependencies":[]}

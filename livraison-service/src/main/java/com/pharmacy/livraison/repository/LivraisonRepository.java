@@ -15,5 +15,10 @@ public interface LivraisonRepository extends JpaRepository<Livraison, Long> {
     List<Livraison> findByStatut(Livraison.StatutLivraison statut);
 
     List<Livraison> findByVille(String ville);
+
+    // Nouvelles méthodes pour les livreurs
+    List<Livraison> findByLivreur(String livreur);
+
+    List<Livraison> findByLivreurAndStatut(String livreur, Livraison.StatutLivraison statut);
 }
 

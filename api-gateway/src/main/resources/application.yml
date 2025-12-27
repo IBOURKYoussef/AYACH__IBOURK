@@ -12,6 +12,7 @@ spring:
           '[/**]':
             allowedOrigins:
               - "http://localhost:4200"
+              - "http://localhost:19894"
             allowedMethods:
               - GET
               - POST
@@ -22,32 +23,54 @@ spring:
               - "*"
             allowCredentials: true
       routes:
-        # Route pour user-service (auth)
-        - id: user-service
-          uri: lb://USER-SERVICE
+        # Route pour user-service - auth
+        - id: user-service-auth
+          uri: lb://user-service
           predicates:
             - Path=/api/auth/**
 
+        # Route pour user-service - livreurs (separate so predicates are not ANDed)
+        - id: user-service-livreurs
+          uri: lb://user-service
+          predicates:
+            - Path=/api/livreurs/**
+
         # Route pour produit-service
         - id: produit-service
-          uri: lb://PRODUIT-SERVICE
+          uri: lb://produit-service
           predicates:
             - Path=/api/produits/**
 
         # Route pour commande-service
         - id: commande-service
-          uri: lb://COMMANDE-SERVICE
+          uri: lb://commande-service
           predicates:
             - Path=/api/commandes/**
 
-        # Route pour livraison-service
+        # Route pour livraison-service - public endpoints
         - id: livraison-service
-          uri: lb://LIVRAISON-SERVICE
+          uri: lb://livraison-service
           predicates:
             - Path=/api/livraisons/**
 
+        # Route pour livraison-service - endpoints livreur
+        - id: livraison-service-livreur
+          uri: lb://livraison-service
+          predicates:
+            - Path=/api/livraisons-livreur/**
+
 server:
   port: 8080
+
+# Enable actuator endpoints for debugging/runtime inspection
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    gateway:
+      enabled: true
 
 eureka:
   client:

@@ -1,7 +1,8 @@
 import { NgModule } from "@angular/core";
 import { BrowserModule } from "@angular/platform-browser";
-import { HttpClientModule } from "@angular/common/http";
+import { HttpClientModule, HTTP_INTERCEPTORS } from "@angular/common/http";
 import { FormsModule } from "@angular/forms";
+import { CommonModule } from "@angular/common";
 
 import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
@@ -14,6 +15,11 @@ import { LivraisonListComponent } from "./components/livraison-list/livraison-li
 import { CartComponent } from "./components/cart/cart.component";
 import { CheckoutComponent } from "./components/checkout/checkout.component";
 import { AdminComponent } from "./components/admin/admin.component";
+import { CommandeTrackingComponent } from "./components/commande-tracking/commande-tracking.component";
+import { AdminCommandesComponent } from "./components/admin-commandes/admin-commandes.component";
+import { LivreurDashboardComponent } from "./components/livreur-dashboard/livreur-dashboard.component";
+import { LivreurMapComponent } from "./components/livreur-map/livreur-map.component";
+import { AuthInterceptor } from './services/auth.interceptor';
 
 @NgModule({
   declarations: [
@@ -27,9 +33,21 @@ import { AdminComponent } from "./components/admin/admin.component";
     CartComponent,
     CheckoutComponent,
     AdminComponent,
+    CommandeTrackingComponent,
+    AdminCommandesComponent,
+    LivreurDashboardComponent,
+    LivreurMapComponent,
   ],
-  imports: [BrowserModule, HttpClientModule, FormsModule, AppRoutingModule],
-  providers: [],
+  imports: [
+    BrowserModule,
+    HttpClientModule,
+    FormsModule,
+    CommonModule,
+    AppRoutingModule,
+  ],
+  providers: [
+    { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }
+  ],
   bootstrap: [AppComponent],
 })
 export class AppModule {}

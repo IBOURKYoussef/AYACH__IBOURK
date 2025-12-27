@@ -7,6 +7,7 @@ import com.pharmacy.livraison.service.LivraisonService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -22,6 +23,7 @@ public class LivraisonController {
     private LivraisonRepository livraisonRepository;
 
     @PostMapping
+    @PreAuthorize("hasAnyRole('USER', 'PHARMACIST', 'ADMIN')")
     public ResponseEntity<?> creerLivraison(
             @RequestBody LivraisonRequest request) {
         try {
@@ -35,11 +37,13 @@ public class LivraisonController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('PHARMACIST', 'ADMIN')")
     public List<Livraison> getAllLivraisons() {
         return livraisonRepository.findAll();
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('LIVREUR', 'PHARMACIST', 'ADMIN')")
     public ResponseEntity<Livraison> getLivraison(@PathVariable Long id) {
         return livraisonRepository.findById(id)
                 .map(ResponseEntity::ok)
@@ -47,6 +51,7 @@ public class LivraisonController {
     }
 
     @GetMapping("/suivi/{numero}")
+    @PreAuthorize("hasAnyRole('USER', 'LIVREUR', 'PHARMACIST', 'ADMIN')")
     public ResponseEntity<Livraison> suivreLivraison(
             @PathVariable String numero) {
         return livraisonRepository.findByNumeroSuivi(numero)
@@ -55,6 +60,7 @@ public class LivraisonController {
     }
 
     @GetMapping("/commande/{commandeId}")
+    @PreAuthorize("hasAnyRole('USER', 'LIVREUR', 'PHARMACIST', 'ADMIN')")
     public ResponseEntity<Livraison> getLivraisonByCommande(
             @PathVariable Long commandeId) {
         return livraisonRepository.findByCommandeId(commandeId)
@@ -63,6 +69,7 @@ public class LivraisonController {
     }
 
     @PutMapping("/{id}/statut")
+    @PreAuthorize("hasAnyRole('PHARMACIST', 'ADMIN', 'LIVREUR')")
     public ResponseEntity<Livraison> changerStatut(
             @PathVariable Long id,
             @RequestParam Livraison.StatutLivraison statut) {
@@ -76,6 +83,7 @@ public class LivraisonController {
     }
 
     @PutMapping("/{id}/livreur")
+    @PreAuthorize("hasAnyRole('PHARMACIST', 'ADMIN')")
     public ResponseEntity<Livraison> assignerLivreur(
             @PathVariable Long id,
             @RequestParam String livreur,

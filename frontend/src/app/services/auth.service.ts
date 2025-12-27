@@ -90,6 +90,20 @@ export class AuthService {
       );
   }
 
+  // Nouvelle méthode : inscription en tant que livreur (utilise /register-livreur)
+  registerLivreur(request: RegisterRequest): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(`${this.apiUrl}/register-livreur`, request)
+      .pipe(
+        tap(response => {
+          if (response.token) {
+            // Vider le panier avant de stocker le nouvel utilisateur
+            this.clearCartOnLogin();
+            this.storeAuthData(response);
+          }
+        })
+      );
+  }
+
   private clearCartOnLogin() {
     localStorage.removeItem('cart');
   }

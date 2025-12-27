@@ -93,6 +93,14 @@
             placeholder="+212 6XX XXX XXX">
         </div>
 
+        <!-- NOUVEAU: s'inscrire comme livreur -->
+        <div class="form-group" *ngIf="!isLoginMode">
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="isLivreur" name="isLivreur">
+            <span>S'inscrire comme livreur</span>
+          </label>
+        </div>
+
         <!-- Remember me / Forgot password -->
         <div class="form-options" *ngIf="isLoginMode">
           <label class="checkbox-label">

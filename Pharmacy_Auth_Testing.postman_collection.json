@@ -1,0 +1,1001 @@
+﻿{
+    "info":  {
+                 "_postman_id":  "pharmacy-auth-complete-v3",
+                 "name":  "Online Pharmacy - Full Auth \u0026 Security Test Suite (v3)",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+                 "description":  "Complete collection for JWT authentication and role-based authorization\nRoles: USER, LIVREUR, PHARMACIST, ADMIN\nServices:\n- user-service (8084)\n- commande-service (8081)\n- livraison-service (8083)"
+             },
+    "item":  [
+                 {
+                     "name":  "1. AUTHENTIFICATION (PUBLIC)",
+                     "item":  [
+                                  {
+                                      "name":  "Register - USER (Client)",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json",
+                                                                         "type":  "text"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"prenom\": \"Jean\",\n  \"nom\": \"Dupont\",\n  \"email\": \"jean.dupont@example.com\",\n  \"password\": \"Test@1234\",\n  \"telephone\": \"0600000001\"\n}"
+                                                               },
+                                                      "url":  {
+                                                                  "raw":  "http://localhost:8084/api/auth/register",
+                                                                  "protocol":  "http",
+                                                                  "host":  [
+                                                                               "localhost"
+                                                                           ],
+                                                                  "port":  "8084",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "auth",
+                                                                               "register"
+                                                                           ]
+                                                              },
+                                                      "description":  "Creer un compte USER (Client)"
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "Register - LIVREUR",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json",
+                                                                         "type":  "text"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"prenom\": \"Pierre\",\n  \"nom\": \"Courier\",\n  \"email\": \"pierre.courier@example.com\",\n  \"password\": \"Test@1234\",\n  \"telephone\": \"0603000001\"\n}"
+                                                               },
+                                                      "url":  {
+                                                                  "raw":  "http://localhost:8084/api/auth/register-livreur",
+                                                                  "protocol":  "http",
+                                                                  "host":  [
+                                                                               "localhost"
+                                                                           ],
+                                                                  "port":  "8084",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "auth",
+                                                                               "register-livreur"
+                                                                           ]
+                                                              },
+                                                      "description":  "Creer un compte LIVREUR"
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "Login - USER",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json",
+                                                                         "type":  "text"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"email\": \"jean.dupont@example.com\",\n  \"password\": \"Test@1234\"\n}"
+                                                               },
+                                                      "url":  {
+                                                                  "raw":  "http://localhost:8084/api/auth/login",
+                                                                  "protocol":  "http",
+                                                                  "host":  [
+                                                                               "localhost"
+                                                                           ],
+                                                                  "port":  "8084",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "auth",
+                                                                               "login"
+                                                                           ]
+                                                              },
+                                                      "description":  "Se connecter avec un compte USER"
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "Login - LIVREUR",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json",
+                                                                         "type":  "text"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"email\": \"pierre.courier@example.com\",\n  \"password\": \"Test@1234\"\n}"
+                                                               },
+                                                      "url":  {
+                                                                  "raw":  "http://localhost:8084/api/auth/login",
+                                                                  "protocol":  "http",
+                                                                  "host":  [
+                                                                               "localhost"
+                                                                           ],
+                                                                  "port":  "8084",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "auth",
+                                                                               "login"
+                                                                           ]
+                                                              },
+                                                      "description":  "Se connecter avec un compte LIVREUR"
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "Register - PHARMACIST",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json",
+                                                                         "type":  "text"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"prenom\": \"Marie\",\n  \"nom\": \"Pharmacien\",\n  \"email\": \"marie.pharmacien@example.com\",\n  \"password\": \"Test@1234\",\n  \"telephone\": \"0602000001\",\n  \"role\": \"PHARMACIST\"\n}"
+                                                               },
+                                                      "url":  {
+                                                                  "raw":  "http://localhost:8084/api/auth/register",
+                                                                  "protocol":  "http",
+                                                                  "host":  [
+                                                                               "localhost"
+                                                                           ],
+                                                                  "port":  "8084",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "auth",
+                                                                               "register"
+                                                                           ]
+                                                              },
+                                                      "description":  "Creer un compte PHARMACIST"
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "Register - ADMIN",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json",
+                                                                         "type":  "text"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"prenom\": \"Admin\",\n  \"nom\": \"System\",\n  \"email\": \"admin@example.com\",\n  \"password\": \"Admin@1234\",\n  \"telephone\": \"0601000001\",\n  \"role\": \"ADMIN\"\n}"
+                                                               },
+                                                      "url":  {
+                                                                  "raw":  "http://localhost:8084/api/auth/register",
+                                                                  "protocol":  "http",
+                                                                  "host":  [
+                                                                               "localhost"
+                                                                           ],
+                                                                  "port":  "8084",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "auth",
+                                                                               "register"
+                                                                           ]
+                                                              },
+                                                      "description":  "Creer un compte ADMIN - Copier le token dans token_admin"
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "Login - ADMIN",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json",
+                                                                         "type":  "text"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"Admin@1234\"\n}"
+                                                               },
+                                                      "url":  {
+                                                                  "raw":  "http://localhost:8084/api/auth/login",
+                                                                  "protocol":  "http",
+                                                                  "host":  [
+                                                                               "localhost"
+                                                                           ],
+                                                                  "port":  "8084",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "auth",
+                                                                               "login"
+                                                                           ]
+                                                              },
+                                                      "description":  "Se connecter avec un compte ADMIN"
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "2. LIVREURS - Endpoints Proteges",
+                     "item":  [
+                                  {
+                                      "name":  "GET /api/livreurs/available (PHARMACIST + ADMIN)",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_user}}",
+                                                                         "type":  "text",
+                                                                         "disabled":  true
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_livreur}}",
+                                                                         "type":  "text"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "http://localhost:8084/api/livreurs/available",
+                                                                  "protocol":  "http",
+                                                                  "host":  [
+                                                                               "localhost"
+                                                                           ],
+                                                                  "port":  "8084",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "livreurs",
+                                                                               "available"
+                                                                           ]
+                                                              },
+                                                      "description":  "Liste les livreurs disponibles - Autorise: PHARMACIST, ADMIN"
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "POST /api/livreurs/register (ADMIN)",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json",
+                                                                         "type":  "text"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_admin}}",
+                                                                         "type":  "text"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"prenom\": \"Marc\",\n  \"nom\": \"Livreur\",\n  \"email\": \"marc.livreur@example.com\",\n  \"password\": \"Test@1234\",\n  \"telephone\": \"0604000001\",\n  \"vehicule\": \"Moto\",\n  \"numeroImmatriculation\": \"AB-123-CD\",\n  \"latitudeActuelle\": 33.5731,\n  \"longitudeActuelle\": -7.5898\n}"
+                                                               },
+                                                      "url":  {
+                                                                  "raw":  "http://localhost:8084/api/livreurs/register",
+                                                                  "protocol":  "http",
+                                                                  "host":  [
+                                                                               "localhost"
+                                                                           ],
+                                                                  "port":  "8084",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "livreurs",
+                                                                               "register"
+                                                                           ]
+                                                              },
+                                                      "description":  "Enregistrer un nouveau livreur - Autorise: ADMIN"
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "GET /api/livreurs/user/{userId} (LIVREUR + ADMIN)",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_livreur}}",
+                                                                         "type":  "text"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "http://localhost:8084/api/livreurs/user/1",
+                                                                  "protocol":  "http",
+                                                                  "host":  [
+                                                                               "localhost"
+                                                                           ],
+                                                                  "port":  "8084",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "livreurs",
+                                                                               "user",
+                                                                               "1"
+                                                                           ]
+                                                              },
+                                                      "description":  "Recuperer le profil livreur - Autorise: LIVREUR, ADMIN"
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "PUT /api/livreurs/{id}/position (LIVREUR + ADMIN)",
+                                      "request":  {
+                                                      "method":  "PUT",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_livreur}}",
+                                                                         "type":  "text"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "http://localhost:8084/api/livreurs/1/position?latitude=33.57\u0026longitude=-7.59",
+                                                                  "protocol":  "http",
+                                                                  "host":  [
+                                                                               "localhost"
+                                                                           ],
+                                                                  "port":  "8084",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "livreurs",
+                                                                               "1",
+                                                                               "position"
+                                                                           ],
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "latitude",
+                                                                                    "value":  "33.57"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "longitude",
+                                                                                    "value":  "-7.59"
+                                                                                }
+                                                                            ]
+                                                              },
+                                                      "description":  "Mettre a jour la position GPS - Autorise: LIVREUR, ADMIN"
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "PUT /api/livreurs/{id}/statut (LIVREUR + ADMIN)",
+                                      "request":  {
+                                                      "method":  "PUT",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_livreur}}",
+                                                                         "type":  "text"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "http://localhost:8084/api/livreurs/1/statut?statut=DISPONIBLE",
+                                                                  "protocol":  "http",
+                                                                  "host":  [
+                                                                               "localhost"
+                                                                           ],
+                                                                  "port":  "8084",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "livreurs",
+                                                                               "1",
+                                                                               "statut"
+                                                                           ],
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "statut",
+                                                                                    "value":  "DISPONIBLE"
+                                                                                }
+                                                                            ]
+                                                              },
+                                                      "description":  "Changer le statut du livreur (DISPONIBLE, OCCUPE) - Autorise: LIVREUR, ADMIN"
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "3. COMMANDES - Endpoints Proteges",
+                     "item":  [
+                                  {
+                                      "name":  "POST /api/commandes (USER + PHARMACIST + ADMIN)",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json",
+                                                                         "type":  "text"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_user}}",
+                                                                         "type":  "text"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"clientNom\": \"Jean Dupont\",\n  \"clientEmail\": \"jean.dupont@example.com\",\n  \"clientTelephone\": \"0600000001\",\n  \"adresseLivraison\": \"10 Rue des Fleurs, 75001 Paris\",\n  \"modeLivraison\": \"STANDARD\",\n  \"commentaire\": \"Livrer le matin si possible\",\n  \"lignes\": [\n    {\n      \"produitId\": 1,\n      \"quantite\": 2,\n      \"prixUnitaire\": 5.5\n    }\n  ]\n}"
+                                                               },
+                                                      "url":  {
+                                                                  "raw":  "http://localhost:8081/api/commandes",
+                                                                  "protocol":  "http",
+                                                                  "host":  [
+                                                                               "localhost"
+                                                                           ],
+                                                                  "port":  "8081",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "commandes"
+                                                                           ]
+                                                              },
+                                                      "description":  "Creer une nouvelle commande - Autorise: USER, PHARMACIST, ADMIN"
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "GET /api/commandes (PHARMACIST + ADMIN)",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_user}}",
+                                                                         "type":  "text",
+                                                                         "disabled":  true
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_pharmacist}}",
+                                                                         "type":  "text"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "http://localhost:8081/api/commandes",
+                                                                  "protocol":  "http",
+                                                                  "host":  [
+                                                                               "localhost"
+                                                                           ],
+                                                                  "port":  "8081",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "commandes"
+                                                                           ]
+                                                              },
+                                                      "description":  "Lister toutes les commandes - Autorise: PHARMACIST, ADMIN"
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "GET /api/commandes/{id} (USER + PHARMACIST + ADMIN)",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_user}}",
+                                                                         "type":  "text"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "http://localhost:8081/api/commandes/1",
+                                                                  "protocol":  "http",
+                                                                  "host":  [
+                                                                               "localhost"
+                                                                           ],
+                                                                  "port":  "8081",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "commandes",
+                                                                               "1"
+                                                                           ]
+                                                              },
+                                                      "description":  "Recuperer une commande - Autorise: USER, PHARMACIST, ADMIN"
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "GET /api/commandes/numero/{numero} (USER + PHARMACIST + ADMIN)",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_user}}",
+                                                                         "type":  "text"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "http://localhost:8081/api/commandes/numero/CMD-12345",
+                                                                  "protocol":  "http",
+                                                                  "host":  [
+                                                                               "localhost"
+                                                                           ],
+                                                                  "port":  "8081",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "commandes",
+                                                                               "numero",
+                                                                               "CMD-12345"
+                                                                           ]
+                                                              },
+                                                      "description":  "Chercher une commande par numero - Autorise: USER, PHARMACIST, ADMIN"
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "PUT /api/commandes/{id}/statut (PHARMACIST + ADMIN)",
+                                      "request":  {
+                                                      "method":  "PUT",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_pharmacist}}",
+                                                                         "type":  "text"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "http://localhost:8081/api/commandes/1/statut?statut=PREPAREE",
+                                                                  "protocol":  "http",
+                                                                  "host":  [
+                                                                               "localhost"
+                                                                           ],
+                                                                  "port":  "8081",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "commandes",
+                                                                               "1",
+                                                                               "statut"
+                                                                           ],
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "statut",
+                                                                                    "value":  "PREPAREE"
+                                                                                }
+                                                                            ]
+                                                              },
+                                                      "description":  "Changer le statut d\u0027une commande (EN_ATTENTE, PREPAREE, etc) - Autorise: PHARMACIST, ADMIN"
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "4. LIVRAISONS - Endpoints Proteges",
+                     "item":  [
+                                  {
+                                      "name":  "GET /api/livraisons (PHARMACIST + ADMIN)",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_user}}",
+                                                                         "type":  "text",
+                                                                         "disabled":  true
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_pharmacist}}",
+                                                                         "type":  "text"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "http://localhost:8082/api/livraisons",
+                                                                  "protocol":  "http",
+                                                                  "host":  [
+                                                                               "localhost"
+                                                                           ],
+                                                                  "port":  "8082",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "livraisons"
+                                                                           ]
+                                                              },
+                                                      "description":  "Lister toutes les livraisons - Autorise: PHARMACIST, ADMIN"
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "GET /api/livraisons/{id} (LIVREUR + PHARMACIST + ADMIN)",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_livreur}}",
+                                                                         "type":  "text"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "http://localhost:8082/api/livraisons/1",
+                                                                  "protocol":  "http",
+                                                                  "host":  [
+                                                                               "localhost"
+                                                                           ],
+                                                                  "port":  "8082",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "livraisons",
+                                                                               "1"
+                                                                           ]
+                                                              },
+                                                      "description":  "Recuperer une livraison - Autorise: LIVREUR, PHARMACIST, ADMIN"
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "GET /api/livraisons/commande/{commandeId} (USER + LIVREUR + PHARMACIST + ADMIN)",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_user}}",
+                                                                         "type":  "text"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "http://localhost:8082/api/livraisons/commande/1",
+                                                                  "protocol":  "http",
+                                                                  "host":  [
+                                                                               "localhost"
+                                                                           ],
+                                                                  "port":  "8082",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "livraisons",
+                                                                               "commande",
+                                                                               "1"
+                                                                           ]
+                                                              },
+                                                      "description":  "Recuperer la livraison d\u0027une commande - Autorise: USER, LIVREUR, PHARMACIST, ADMIN"
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "GET /api/livraisons/suivi/{numero} (USER + LIVREUR + PHARMACIST + ADMIN)",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_user}}",
+                                                                         "type":  "text"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "http://localhost:8082/api/livraisons/suivi/SUIVI-12345",
+                                                                  "protocol":  "http",
+                                                                  "host":  [
+                                                                               "localhost"
+                                                                           ],
+                                                                  "port":  "8082",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "livraisons",
+                                                                               "suivi",
+                                                                               "SUIVI-12345"
+                                                                           ]
+                                                              },
+                                                      "description":  "Suivre une livraison par numero - Autorise: USER, LIVREUR, PHARMACIST, ADMIN"
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "PUT /api/livraisons/{id}/statut (PHARMACIST + ADMIN)",
+                                      "request":  {
+                                                      "method":  "PUT",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_pharmacist}}",
+                                                                         "type":  "text"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "http://localhost:8082/api/livraisons/1/statut?statut=EN_TRANSIT",
+                                                                  "protocol":  "http",
+                                                                  "host":  [
+                                                                               "localhost"
+                                                                           ],
+                                                                  "port":  "8082",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "livraisons",
+                                                                               "1",
+                                                                               "statut"
+                                                                           ],
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "statut",
+                                                                                    "value":  "EN_TRANSIT"
+                                                                                }
+                                                                            ]
+                                                              },
+                                                      "description":  "Changer le statut d\u0027une livraison - Autorise: PHARMACIST, ADMIN"
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "5. ITINERAIRES - Endpoints Proteges",
+                     "item":  [
+                                  {
+                                      "name":  "GET /api/itineraires/{livraisonId} (LIVREUR + PHARMACIST + ADMIN)",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_livreur}}",
+                                                                         "type":  "text"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "http://localhost:8082/api/itineraires/1?livreurLat=33.57\u0026livreurLon=-7.59",
+                                                                  "protocol":  "http",
+                                                                  "host":  [
+                                                                               "localhost"
+                                                                           ],
+                                                                  "port":  "8082",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "itineraires",
+                                                                               "1"
+                                                                           ],
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "livreurLat",
+                                                                                    "value":  "33.57"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "livreurLon",
+                                                                                    "value":  "-7.59"
+                                                                                }
+                                                                            ]
+                                                              },
+                                                      "description":  "Obtenir l\u0027itineraire d\u0027une livraison avec position du livreur - Autorise: LIVREUR, PHARMACIST, ADMIN"
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "GET /api/itineraires/map/{livraisonId} (LIVREUR + PHARMACIST + ADMIN)",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_livreur}}",
+                                                                         "type":  "text"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "http://localhost:8082/api/itineraires/map/1",
+                                                                  "protocol":  "http",
+                                                                  "host":  [
+                                                                               "localhost"
+                                                                           ],
+                                                                  "port":  "8082",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "itineraires",
+                                                                               "map",
+                                                                               "1"
+                                                                           ]
+                                                              },
+                                                      "description":  "Donnees simplifiees pour affichage sur carte - Autorise: LIVREUR, PHARMACIST, ADMIN"
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "GET /api/itineraires/pharmacie (PUBLIC)",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "http://localhost:8082/api/itineraires/pharmacie",
+                                                                  "protocol":  "http",
+                                                                  "host":  [
+                                                                               "localhost"
+                                                                           ],
+                                                                  "port":  "8082",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "itineraires",
+                                                                               "pharmacie"
+                                                                           ]
+                                                              },
+                                                      "description":  "Position de la pharmacie (public) - Aucune authentification requise"
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "6. TEST ERREURS - Acces Refuse (403)",
+                     "item":  [
+                                  {
+                                      "name":  "TEST: USER essaie GET /api/livreurs/available (devrait 403)",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_user}}",
+                                                                         "type":  "text"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "http://localhost:8084/api/livreurs/available",
+                                                                  "protocol":  "http",
+                                                                  "host":  [
+                                                                               "localhost"
+                                                                           ],
+                                                                  "port":  "8084",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "livreurs",
+                                                                               "available"
+                                                                           ]
+                                                              },
+                                                      "description":  "USER n\u0027a pas les droits - doit retourner 403 Forbidden"
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "TEST: LIVREUR essaie GET /api/commandes (devrait 403)",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_livreur}}",
+                                                                         "type":  "text"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "http://localhost:8081/api/commandes",
+                                                                  "protocol":  "http",
+                                                                  "host":  [
+                                                                               "localhost"
+                                                                           ],
+                                                                  "port":  "8081",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "commandes"
+                                                                           ]
+                                                              },
+                                                      "description":  "LIVREUR n\u0027a pas les droits - doit retourner 403 Forbidden"
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "TEST: Pas de token (devrait 401)",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "http://localhost:8084/api/livreurs/available",
+                                                                  "protocol":  "http",
+                                                                  "host":  [
+                                                                               "localhost"
+                                                                           ],
+                                                                  "port":  "8084",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "livreurs",
+                                                                               "available"
+                                                                           ]
+                                                              },
+                                                      "description":  "Pas d\u0027authentification - doit retourner 401 Unauthorized"
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  }
+                              ]
+                 }
+             ],
+    "variable":  [
+                     {
+                         "key":  "token_user",
+                         "type":  "string",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "token_livreur",
+                         "type":  "string",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "token_pharmacist",
+                         "type":  "string",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "token_admin",
+                         "type":  "string",
+                         "value":  ""
+                     }
+                 ]
+}

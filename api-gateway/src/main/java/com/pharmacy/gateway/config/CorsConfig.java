@@ -15,11 +15,16 @@ public class CorsConfig {
     public CorsWebFilter corsWebFilter() {
         CorsConfiguration config = new CorsConfiguration();
         config.setAllowCredentials(true);
-        config.setAllowedOrigins(Arrays.asList("http://localhost:3000",
-                "http://localhost:4200"));
+        // In dev allow all origins (use with caution) to avoid CORS issues
+        config.setAllowedOriginPatterns(Arrays.asList("*"));
         config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT",
                 "DELETE", "OPTIONS"));
-        config.setAllowedHeaders(Arrays.asList("*"));
+        // Allow common headers including Authorization
+        config.setAllowedHeaders(Arrays.asList("*", "Authorization", "Content-Type"));
+        // Expose Authorization header if needed by client
+        config.setExposedHeaders(Arrays.asList("Authorization"));
+        // Cache preflight responses for 1 hour
+        config.setMaxAge(3600L);
 
         UrlBasedCorsConfigurationSource source =
                 new UrlBasedCorsConfigurationSource();
@@ -28,4 +33,3 @@ public class CorsConfig {
         return new CorsWebFilter(source);
     }
 }
-

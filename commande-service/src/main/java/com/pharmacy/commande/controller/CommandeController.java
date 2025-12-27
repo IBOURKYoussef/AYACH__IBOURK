@@ -7,6 +7,7 @@ import com.pharmacy.commande.service.CommandeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -22,6 +23,7 @@ public class CommandeController {
     private CommandeRepository commandeRepository;
 
     @PostMapping
+    @PreAuthorize("hasAnyRole('USER', 'PHARMACIST', 'ADMIN')")
     public ResponseEntity<?> creerCommande(
             @RequestBody CommandeRequest request) {
         try {
@@ -35,6 +37,7 @@ public class CommandeController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('PHARMACIST', 'ADMIN')")
     public List<Commande> getAllCommandes() {
         return commandeRepository.findAll();
     }
@@ -60,6 +63,7 @@ public class CommandeController {
     }
 
     @PutMapping("/{id}/statut")
+    @PreAuthorize("hasAnyRole('PHARMACIST', 'ADMIN')")
     public ResponseEntity<Commande> changerStatut(
             @PathVariable Long id,
             @RequestParam Commande.StatutCommande statut) {

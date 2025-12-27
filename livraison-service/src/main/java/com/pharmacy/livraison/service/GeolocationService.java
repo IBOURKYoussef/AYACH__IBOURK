@@ -1,18 +1,26 @@
 package com.pharmacy.livraison.service;
 
 import com.pharmacy.livraison.dto.GeolocationDTO;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
-import reactor.core.publisher.Mono;
 
 @Service
 public class GeolocationService {
+
+    private static final Logger logger = LoggerFactory.getLogger(GeolocationService.class);
 
     @Autowired
     private WebClient geocodingWebClient;
 
     public GeolocationDTO getCoordinates(String adresse) {
+        if (adresse == null || adresse.trim().isEmpty()) {
+            logger.warn("Tentative de géolocalisation avec adresse vide");
+            return null;
+        }
+
         try {
             GeolocationDTO[] results = geocodingWebClient.get()
                     .uri(uriBuilder -> uriBuilder
@@ -30,8 +38,8 @@ public class GeolocationService {
                 return results[0];
             }
         } catch (Exception e) {
-            System.err.println("Erreur de géolocalisation: " +
-                    e.getMessage());
+            logger.error("Erreur lors de la géolocalisation de l'adresse '{}': {}",
+                    adresse, e.getMessage(), e);
         }
 
         return null;
@@ -39,6 +47,13 @@ public class GeolocationService {
 
     public Double calculerDistance(Double lat1, Double lon1,
                                    Double lat2, Double lon2) {
+        // Validation des paramètres
+        if (lat1 == null || lon1 == null || lat2 == null || lon2 == null) {
+            logger.warn("Tentative de calcul de distance avec coordonnées nulles: " +
+                    "lat1={}, lon1={}, lat2={}, lon2={}", lat1, lon1, lat2, lon2);
+            return null;
+        }
+
         // Formule de Haversine pour calculer la distance
         final int R = 6371; // Rayon de la Terre en km
 

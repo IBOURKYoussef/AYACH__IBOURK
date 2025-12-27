@@ -24,6 +24,11 @@
       <li *ngIf="isLoggedIn() && !isAdmin()">
         <a routerLink="/commandes" routerLinkActive="active">Mes Commandes</a>
       </li>
+
+      <!-- Lien pour les livreurs -->
+      <li *ngIf="currentUser?.role === 'LIVREUR'">
+        <a routerLink="/livreur" routerLinkActive="active">🚚 Mes Livraisons</a>
+      </li>
     </ul>
 
     <!-- Right Section: Cart + User -->

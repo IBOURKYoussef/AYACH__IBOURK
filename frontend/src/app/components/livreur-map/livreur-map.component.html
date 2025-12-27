@@ -1,0 +1,83 @@
+<div class="map-container">
+  <!-- Indicateur de chargement -->
+  <div *ngIf="loading" class="loading-spinner">
+    <p>Chargement de la livraison...</p>
+  </div>
+
+  <!-- Affichage des erreurs -->
+  <div *ngIf="error" class="alert alert-error">
+    {{ error }}
+  </div>
+
+  <!-- Informations de livraison -->
+  <div *ngIf="livraison && !loading" class="info-panel">
+    <div class="info-header">
+      <h3>Itinéraire de Livraison</h3>
+      <button (click)="zoomFitAll()" class="btn btn-secondary" title="Voir tout">
+        📍 Voir tout
+      </button>
+    </div>
+
+    <div class="delivery-info">
+      <div class="info-item">
+        <strong>Commande:</strong> #{{ livraison.commandeId }}
+      </div>
+      <div class="info-item">
+        <strong>Adresse:</strong> {{ livraison.adresseLivraison }}
+      </div>
+      <div class="info-item">
+        <strong>Client:</strong> {{ livraison.nomClient }}
+      </div>
+      <div class="info-item">
+        <strong>Statut:</strong>
+        <span [ngClass]="'status-badge status-' + (livraison.statut | lowercase)">
+          {{ livraison.statut }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Distance et durée -->
+    <div class="route-info">
+      <div class="route-stat">
+        <span class="label">Distance</span>
+        <span class="value">{{ distanceKm.toFixed(2) }} km</span>
+      </div>
+      <div class="route-stat">
+        <span class="label">Durée estimée</span>
+        <span class="value">{{ dureeMinutes }} min</span>
+      </div>
+    </div>
+
+    <!-- Boutons de navigation -->
+    <div class="navigation-buttons">
+      <button (click)="zoomToPharmacy()" class="btn btn-small" title="Centre sur pharmacie">
+        🏥 Pharmacie
+      </button>
+      <button (click)="zoomToDeliverer()" class="btn btn-small" title="Centre sur vous">
+        📍 Vous
+      </button>
+      <button (click)="zoomToClient()" class="btn btn-small" title="Centre sur client">
+        📦 Client
+      </button>
+    </div>
+  </div>
+
+  <!-- Carte Leaflet -->
+  <div id="map" class="leaflet-map"></div>
+
+  <!-- Légende -->
+  <div class="legend">
+    <div class="legend-item">
+      <span class="legend-color" style="background-color: #90EE90;">🏥</span>
+      <span>Pharmacie</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-color" style="background-color: #FF6B6B;">📦</span>
+      <span>Client</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-color" style="background-color: #6B8EFF;">📍</span>
+      <span>Vous</span>
+    </div>
+  </div>
+</div>
